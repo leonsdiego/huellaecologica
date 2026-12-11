@@ -77,15 +77,19 @@ p {
 	border-bottom:#666 solid 1px;
 }
 #cabecera .logo {
-	margin: 0px auto 5px;
-	width: 400px;
-	height: 147px;
+	margin: 24px auto 20px;
+	width: 299px;
 	clear:both;
-	background-image:url(../images/logo.png);
 	max-width:100%;
-	background-size:contain;
-	background-repeat:no-repeat;
-	background-position:center;
+}
+#cabecera .logo a,
+#cabecera .logo img {
+	display:block;
+}
+#cabecera .logo img {
+	max-width:100%;
+	height:auto;
+	border:0;
 }
 #cabecera .navegacion {
 	font-size: 12px;

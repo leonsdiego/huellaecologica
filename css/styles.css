@@ -256,20 +256,36 @@ p {
 	font-size:18px;
 }
 #contenido .respuestaCuestionario {
+	display: block;
+	position: relative;
+	margin-bottom: 4px;
+	cursor: pointer;
+}
+.respuestaCuestionario input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+}
+.respuestaCuestionario span {
 	display: flex;
 	align-items: center;
-	gap: 10px;
 	box-sizing: border-box;
 	min-height: 44px;
-	margin-bottom: 4px;
 	padding: 8px 12px;
 	background: #eee;
 	color: #333;
 	border-radius: 6px;
-	cursor: pointer;
 }
-.respuestaCuestionario input { flex: none; }
-.respuestaCuestionario input:checked + span { font-weight: bold; }
+.respuestaCuestionario input:checked + span {
+	background: #f60;
+	color: #171717;
+	font-weight: bold;
+}
+.respuestaCuestionario input:focus-visible + span {
+	outline: 3px solid #fff;
+	outline-offset: 1px;
+}
 #contenido .alternativa table {
 	margin:5px 10px;
 	float:left;

@@ -29,7 +29,11 @@
 	//Meta
 	echo $this->headMeta();
 ?>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 <link href="/css/styles.css" rel="stylesheet" type="text/css" />
+<link href="/css/header.css" rel="stylesheet" type="text/css" />
 <link href="/css/le-frog/jquery-ui-1.8.20.custom.css" rel="stylesheet" type="text/css" />
 <?php
 	//CSS Stylesheets
@@ -44,21 +48,86 @@
 	//JavaScripts
 	echo $this->headScript();
 ?>
+<script src="/js/header.js" defer></script>
 </head>
 <body>
-	<div id="envoltorio">
-  <div id="cabecera">
-  <div class="logo"><a href="/" title="Ir al inicio"><img src="/images/logo-huella-horizontal.png" srcset="/images/logo-huella-horizontal.png 1x, /images/logo-huella-horizontal@2x.png 2x" alt="Huella Ecol&oacute;gica, ir al inicio" width="299" height="96" /></a></div>
-  <div class="navegacion">
-  <ul>
-    <li><a href="/">inicio</a></li>
-    <li><a href="/../usuario/perfil">cuestionario</a></li>
-    <li><a href="/../index/informacion">información</a></li>
-    <li><a href="/../index/consejos">consejos ecológicos</a></li>
-    <li><a href="/../index/contacto">contacto</a></li>
-  </ul>
-</div>
-</div>
+<?php
+	// Encabezado del sitio: sección actual y estado de la sesión
+	$heRequest = Zend_Controller_Front::getInstance()->getRequest();
+	$heController = $heRequest ? $heRequest->getControllerName() : 'index';
+	$heAction = $heRequest ? $heRequest->getActionName() : 'index';
+	$heAuth = Zend_Auth::getInstance();
+	$heSignedIn = $heAuth->hasIdentity();
+	$heInitial = $heSignedIn ? strtoupper(substr((string) $heAuth->getIdentity(), 0, 1)) : '';
+	$heCtaHref = $heSignedIn ? '/cuestionario/comenzar' : '/index/registro';
+	$heSections = array(
+		'inicio'       => array('Inicio', '/', $heController == 'index' && $heAction == 'index'),
+		'cuestionario' => array('Cuestionario', '/usuario/perfil', $heController == 'cuestionario' || ($heController == 'usuario' && $heAction == 'perfil')),
+		'informacion'  => array('Información', '/index/informacion', $heController == 'index' && $heAction == 'informacion'),
+		'consejos'     => array('Consejos ecológicos', '/index/consejos', $heController == 'index' && $heAction == 'consejos'),
+		'contacto'     => array('Contacto', '/index/contacto', $heController == 'index' && $heAction == 'contacto'),
+	);
+	$heChevron = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+?>
+<header class="he-header">
+	<div class="he-header-inner">
+		<a class="he-brand" href="/" aria-label="Huella Ecológica, ir al inicio">
+			<img src="/images/logo-huella-mark.png" srcset="/images/logo-huella-mark.png 1x, /images/logo-huella-mark@2x.png 2x, /images/logo-huella-mark@3x.png 3x" alt="" width="38" height="44" />
+			<span class="he-brand-text" aria-hidden="true">
+				<span class="he-brand-name">Huella Ecológica</span>
+				<span class="he-brand-country">Venezuela</span>
+			</span>
+		</a>
+		<nav class="he-nav" aria-label="Principal">
+			<ul>
+<?php foreach ($heSections as $heItem): ?>
+				<li><a href="<?php echo $heItem[1]; ?>"<?php if ($heItem[2]) echo ' aria-current="page"'; ?>><?php echo $heItem[0]; ?></a></li>
+<?php endforeach; ?>
+			</ul>
+		</nav>
+		<span class="he-divider" aria-hidden="true"></span>
+		<div class="he-actions">
+<?php if ($heSignedIn): ?>
+			<a class="he-btn he-btn-ghost he-btn-profile" href="/usuario/perfil"><span class="he-avatar" aria-hidden="true"><?php echo $this->escape($heInitial); ?></span>Mi perfil</a>
+<?php else: ?>
+			<a class="he-btn he-btn-ghost" href="/index/login">Iniciar sesión</a>
+<?php endif; ?>
+			<a class="he-btn he-btn-primary" href="<?php echo $heCtaHref; ?>">Calcular mi huella</a>
+		</div>
+		<a class="he-btn he-btn-primary he-bar-cta" href="<?php echo $heCtaHref; ?>">Calcular mi huella</a>
+		<button class="he-icon-btn he-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="he-menu">
+			<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+		</button>
+	</div>
+	<div class="he-drawer-layer" id="he-menu" hidden>
+		<div class="he-drawer-overlay"></div>
+		<div class="he-drawer" role="dialog" aria-modal="true" aria-labelledby="he-menu-title">
+			<div class="he-drawer-head">
+				<p class="he-drawer-title" id="he-menu-title">Menú</p>
+				<button class="he-icon-btn he-drawer-close" type="button" aria-label="Cerrar menú">
+					<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+				</button>
+			</div>
+			<nav class="he-drawer-nav" aria-label="Principal, menú">
+				<ul>
+<?php foreach ($heSections as $heItem): ?>
+					<li><a href="<?php echo $heItem[1]; ?>"<?php if ($heItem[2]) echo ' aria-current="page"'; ?>><?php echo $heItem[0] . $heChevron; ?></a></li>
+<?php endforeach; ?>
+				</ul>
+			</nav>
+			<div class="he-drawer-foot">
+<?php if ($heSignedIn): ?>
+				<a class="he-btn he-btn-secondary he-btn-profile" href="/usuario/perfil"><span class="he-avatar" aria-hidden="true"><?php echo $this->escape($heInitial); ?></span>Mi perfil</a>
+<?php else: ?>
+				<a class="he-btn he-btn-secondary" href="/index/login">Iniciar sesión</a>
+				<p class="he-drawer-note">¿Primera vez? <a href="/index/registro">Crea tu cuenta</a></p>
+<?php endif; ?>
+				<a class="he-btn he-btn-primary" href="<?php echo $heCtaHref; ?>">Calcular mi huella</a>
+			</div>
+		</div>
+	</div>
+</header>
+<div id="envoltorio">
 <div id="contenido">
 
     <?php echo $this->layout()->content; ?>

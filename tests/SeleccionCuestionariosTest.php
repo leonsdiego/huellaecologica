@@ -3,7 +3,7 @@
 if (PHP_SAPI !== 'cli') {
     exit;
 }
-require_once dirname(__FILE__) . '/../library/Model/SeleccionCuestionarios.php';
+require_once dirname(__FILE__) . '/../www_zend/library/Model/SeleccionCuestionarios.php';
 
 function comprobar($esperado, $actual)
 {

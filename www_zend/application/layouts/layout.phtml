@@ -33,6 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 <link href="/css/styles.css" rel="stylesheet" type="text/css" />
+<link href="/css/footer.css" rel="stylesheet" type="text/css" />
 <link href="/css/header.css" rel="stylesheet" type="text/css" />
 <link href="/css/le-frog/jquery-ui-1.8.20.custom.css" rel="stylesheet" type="text/css" />
 <?php
@@ -134,26 +135,36 @@
 
 
 </div>
-<div id="pie">
-  <div class="navegacion">
-  <ul>
-    <li><a href="/">inicio</a></li>
-    <li><a href="/../usuario/perfil">cuestionario</a></li>
-    <li><a href="/../index/informacion">información</a></li>
-    <li><a href="/../index/consejos">consejos ecológicos</a></li>
-    <li><a href="/../index/contacto">contacto</a></li>
-  </ul>
 </div>
-  <div class="creditos">
-    <p class="centrar">Trabajo de Grado realizado por Diego León para la Universidad Metropolitana</p>
-    <p class="centrar" ><strong>Todos los derechos reservados</strong></p>
-	<?php
-	$perfil = $this->perfil;
-	if($perfil['rol_usuario'] == ('editor' || 'visitante')){echo '
-	<p style="text-align:right; font-size:16px; color:#FFF; font-weight:bold;"><a href="/../editor">Zona de editores</a></p>';}
-	?>
-  </div>
-</div>
-</div>
+<footer class="he-footer">
+	<div class="he-footer-inner">
+		<div class="he-footer-main">
+			<div class="he-footer-brand">
+				<a href="/" aria-label="Huella Ecológica Venezuela, ir al inicio">
+					<img src="/images/logo-huella-horizontal-blanco.png" srcset="/images/logo-huella-horizontal-blanco@2x.png 2x" width="301" height="96" alt="Huella Ecológica Venezuela" />
+				</a>
+				<a class="he-footer-cta" href="<?php echo $heCtaHref; ?>">Calcular mi huella <span aria-hidden="true">→</span></a>
+			</div>
+			<nav class="he-footer-nav" aria-label="Explorar el sitio">
+				<h2>Explorar el sitio</h2>
+				<ul>
+<?php foreach ($heSections as $heItem): ?>
+					<li><a href="<?php echo $heItem[1]; ?>"<?php if ($heItem[2]) echo ' aria-current="page"'; ?>><?php echo $heItem[0]; ?></a></li>
+<?php endforeach; ?>
+				</ul>
+			</nav>
+		</div>
+		<div class="he-footer-credits">
+			<p>Trabajo de grado de <strong>Diego León</strong> para la <strong>Universidad Metropolitana</strong>.</p>
+<?php if ($heSignedIn): ?>
+<?php $footerUsuario = new Zend_Session_Namespace('usuario'); ?>
+<?php if (in_array($footerUsuario->rol, array('editor', 'visitante'), true)): ?>
+			<a href="/editor">Zona de editores</a>
+<?php endif; ?>
+<?php endif; ?>
+			<p>Todos los derechos reservados</p>
+		</div>
+	</div>
+</footer>
 </body>
 </html>

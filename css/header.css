@@ -252,7 +252,7 @@
 	to { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.he-drawer { animation: none; }
+	.he-header .he-drawer { animation: none; }
 }
 .he-header .he-drawer-head {
 	height: 76px;
@@ -353,39 +353,69 @@ body.he-menu-open {
 	overflow: hidden;
 }
 
-/* Tablet: menos de 1240px. La navegación pasa al panel; el CTA sigue visible. */
+/* Por debajo de 1240px hay dos modos.
+   - Sin .he-js (sin JavaScript, o si js/header.js no cargó): versión de respaldo
+     con los enlaces y las acciones visibles en filas, sin panel.
+   - Con .he-js (header.js ya conectó el menú): barra compacta y panel lateral. */
 @media (max-width: 1239px) {
-	.he-header .he-nav,
-	.he-header .he-divider,
-	.he-header .he-actions {
-		display: none;
-	}
 	.he-header .he-header-inner {
-		height: 72px;
 		gap: 12px;
 	}
 	.he-header .he-brand {
 		margin-right: auto;
 	}
-	.he-header .he-menu-btn {
+	.he-header .he-drawer-head {
+		height: 72px;
+	}
+
+	/* Respaldo sin JavaScript */
+	.he-header:not(.he-js) {
+		position: static;
+	}
+	.he-header:not(.he-js) .he-header-inner {
+		height: auto;
+		flex-wrap: wrap;
+		row-gap: 8px;
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+	.he-header:not(.he-js) .he-divider {
+		display: none;
+	}
+	.he-header:not(.he-js) .he-nav {
+		order: 3;
+		width: 100%;
+		margin: 0 -12px;
+	}
+	.he-header:not(.he-js) .he-nav ul {
+		flex-wrap: wrap;
+	}
+
+	/* Menú compacto, una vez que header.js está activo */
+	.he-header.he-js .he-nav,
+	.he-header.he-js .he-divider,
+	.he-header.he-js .he-actions {
+		display: none;
+	}
+	.he-header.he-js .he-header-inner {
+		height: 72px;
+	}
+	.he-header.he-js .he-menu-btn {
 		display: inline-flex;
 	}
-	.he-header .he-bar-cta {
+	.he-header.he-js .he-bar-cta {
 		display: inline-flex;
 		height: 40px;
 		padding: 0 16px;
 		font-size: 14px;
 	}
-	.he-header .he-drawer-head {
-		height: 72px;
-	}
 }
 
-/* Móvil: menos de 768px. Solo marca y botón de menú; el panel ocupa toda la pantalla. */
+/* Móvil: menos de 768px. Con JS, solo marca y botón de menú; el panel ocupa toda la pantalla. */
 @media (max-width: 767px) {
 	.he-header .he-header-inner {
-		height: 64px;
-		padding: 0 20px;
+		padding-left: 20px;
+		padding-right: 20px;
 	}
 	.he-header .he-brand {
 		gap: 10px;
@@ -401,8 +431,19 @@ body.he-menu-open {
 	.he-header .he-brand-country {
 		display: none;
 	}
-	.he-header .he-bar-cta {
+	.he-header.he-js .he-header-inner {
+		height: 64px;
+	}
+	.he-header.he-js .he-bar-cta {
 		display: none;
+	}
+	.he-header:not(.he-js) .he-actions {
+		order: 4;
+		width: 100%;
+		flex-wrap: wrap;
+	}
+	.he-header:not(.he-js) .he-actions .he-btn {
+		flex: 1 1 auto;
 	}
 	.he-header .he-drawer {
 		width: 100%;

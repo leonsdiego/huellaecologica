@@ -255,6 +255,21 @@ p {
 	text-align:left;
 	font-size:18px;
 }
+#contenido .respuestaCuestionario {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	min-height: 44px;
+	margin-bottom: 4px;
+	padding: 8px 12px;
+	background: #eee;
+	color: #333;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.respuestaCuestionario input { flex: none; }
+.respuestaCuestionario input:checked + span { font-weight: bold; }
 #contenido .alternativa table {
 	margin:5px 10px;
 	float:left;

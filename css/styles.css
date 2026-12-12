@@ -126,7 +126,7 @@ p {
 #contenido .verde2{
 	color:#7DAF7D;	
 }
-#contenido a:visited {
+#contenido a:visited:not(.he-btn) {
 	color:#000;
 }
 #contenido .tituloSeccion {

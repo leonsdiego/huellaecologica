@@ -60,6 +60,9 @@
           <li style="margin-bottom:6px;"><a href="/../editor/listar/tipo/visitante" class="block font-bold hover:text-black" style="font-size:12px; color:#006600;">Visitantes</a></li>
           <li style="margin-bottom:6px;"><a href="/../editor/listar/tipo/editor" class="block font-bold hover:text-black" style="font-size:12px; color:#006600;">Editores</a></li>
           <li style="margin-bottom:6px;"><a href="/../editor/estadisticas" class="block font-bold hover:text-black" style="font-size:12px; color:#006600;">Estad&iacute;sticas</a></li>
+          <?php $adminSession = new Zend_Session_Namespace('usuario'); if ($adminSession->rol === 'editor'): ?>
+          <li style="margin-bottom:6px;"><a href="/editor/observatorio" style="font-size:12px;color:#006600;padding-left:8px;font-weight:bold">Observatorio</a></li>
+          <?php endif; ?>
           <li style="margin-bottom:6px;"><a href="/../editor/estadisticas-usuarios" class="block hover:text-black" style="font-size:12px; color:#555; padding-left:8px;">- Usuarios</a></li>
           <li style="margin-bottom:6px;"><a href="/../editor/estadisticas-cuestionarios" class="block hover:text-black" style="font-size:12px; color:#555; padding-left:8px;">- Cuestionarios</a></li>
           <li style="margin-bottom:6px;"><a href="/../editor/encuestas" class="block font-bold hover:text-black" style="font-size:12px; color:#006600;">Encuestas</a></li>

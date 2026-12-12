@@ -1,0 +1,87 @@
+<?php
+$esc = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
+$num = function ($v) { return number_format($v, 0, ',', '.'); };
+if (empty($this->informe)): ?>
+<p role="alert">Revisa las fechas y las opciones de la consulta. <a href="/editor/observatorio">Restablecer filtros</a></p>
+<?php return; endif;
+$info = $this->informe;
+$f = $info['filtros'];
+$serie = $info['serie'];
+$unidad = $f['participacion']==='todos' ? 'cuestionarios' : 'cuentas';
+$titulo = $info['titulos'][$f['agrupar']];
+$controles = function ($campos) use ($info, $f, $esc) {
+    $labels = array('participacion'=>'Cuestionarios', 'agrupar'=>'Agrupar por') + $info['titulos'];
+    foreach ($campos as $campo): ?>
+    <label><?= $esc($labels[$campo]) ?>
+        <select name="<?= $campo ?>">
+            <?php if (isset($info['titulos'][$campo])): ?><option value="">Cualquier opción</option><?php endif; ?>
+            <?php foreach ($info['opciones'][$campo] as $valor=>$texto): ?>
+            <option value="<?= $esc($valor) ?>"<?= (string)$valor === $f[$campo] ? ' selected' : '' ?>><?= $esc($texto) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+    <?php endforeach;
+};
+$extra = array_diff(array_keys($info['opciones']), array('participacion','agrupar'));
+$activos = count(array_filter(array_intersect_key($f, array_flip($extra)), 'strlen'));
+?>
+<section class="obs" lang="es">
+    <a class="obs-back" href="/editor/estadisticas">← Estadísticas</a>
+    <h2>Observatorio de Huella Ecológica</h2>
+    <p>Explora los hábitos de quienes completaron el cuestionario desde el 6 de octubre de 2013.</p>
+    <form method="get" action="/editor/observatorio">
+        <div class="obs-grid">
+            <?php $controles(array('agrupar','participacion')); ?>
+            <?php foreach (array('desde'=>'Desde','hasta'=>'Hasta') as $k=>$label): ?>
+            <label><?= $label ?><input type="date" min="2013-10-06" name="<?= $k ?>" value="<?= $esc($f[$k]) ?>"></label>
+            <?php endforeach; ?>
+        </div>
+        <details<?= $activos ? ' open' : '' ?>>
+            <summary>Filtros de perfil y hábitos<?= $activos ? " ($activos)" : '' ?></summary>
+            <div class="obs-grid"><?php $controles($extra); ?></div>
+        </details>
+        <div class="obs-actions"><button type="submit">Aplicar filtros</button><a href="/editor/observatorio">Restablecer</a></div>
+    </form>
+    <?php if ($serie['estado'] !== 'ok'): ?>
+        <div class="obs-panel" role="status">
+            <h3><?= $serie['estado']==='vacio' ? 'Sin resultados' : 'Muestra protegida' ?></h3>
+            <p>Amplía el período o retira algún filtro. Solo se muestran grupos de al menos <?= Model_Observatorio::MINIMO ?> cuentas distintas.</p>
+        </div>
+    <?php else:
+        $total = $serie['total'];
+        $max = max(array_column($serie['filas'], 'n'));
+        $porcentaje = function ($n) use ($total) { return number_format(100*$n/$total, 1, ',', '.') . ' %'; };
+    ?>
+    <div class="obs-panel" id="obs-panel">
+        <div class="obs-head">
+            <div><h3 id="obs-title"><?= $esc($titulo) ?></h3>
+            <p><strong><?= $num($total) ?> <?= $unidad ?></strong> · <?= $esc($info['opciones']['participacion'][$f['participacion']]) ?></p></div>
+            <div class="obs-actions">
+                <button type="button" id="obs-expand" hidden>Ampliar</button>
+                <button type="button" id="obs-csv" hidden>Descargar CSV</button>
+            </div>
+        </div>
+        <figure aria-labelledby="obs-title">
+            <?php foreach ($serie['filas'] as $fila): ?>
+            <div class="obs-row">
+                <span><?= $esc($fila['nombre']) ?></span>
+                <span class="obs-track" aria-hidden="true"><i style="width:<?= round(100*$fila['n']/$max, 3) ?>%"></i></span>
+                <b><?= $num($fila['n']) ?></b><span><?= $porcentaje($fila['n']) ?></span>
+            </div>
+            <?php endforeach; ?>
+            <figcaption>Porcentajes sobre <?= $num($total) ?> <?= $unidad ?>. Se combinan grupos pequeños para proteger la privacidad. Los períodos extremos pueden estar incompletos.</figcaption>
+        </figure>
+        <details><summary>Ver tabla de datos</summary>
+            <table><caption><?= $esc($titulo) ?> · Base de <?= $num($total) ?> <?= $unidad ?></caption>
+            <thead><tr><th scope="col"><?= $esc($titulo) ?></th><th scope="col"><?= ucfirst($unidad) ?></th><th scope="col">%</th></tr></thead>
+            <tbody><?php foreach ($serie['filas'] as $fila): ?>
+            <tr><th scope="row"><?= $esc($fila['nombre']) ?></th><td><?= $fila['n'] ?></td><td><?= $porcentaje($fila['n']) ?></td></tr>
+            <?php endforeach; ?></tbody>
+            <tfoot><tr><th scope="row">Total</th><td><?= $total ?></td><td>100 %</td></tr></tfoot></table>
+        </details>
+    </div>
+    <dialog aria-labelledby="obs-title" id="obs-dialog"></dialog>
+    <script src="/js/observatorio.js" defer></script>
+    <?php endif; ?>
+    <p class="obs-note">Se elige el primer o último cuestionario válido de cada cuenta antes de aplicar las fechas (UTC). El perfil corresponde al registro disponible. La edad en DEV es aproximada. Los resultados describen a los participantes y no representan a toda la población.</p>
+</section>

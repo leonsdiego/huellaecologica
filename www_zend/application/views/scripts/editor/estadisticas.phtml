@@ -10,6 +10,9 @@
 
 <div class="titulo"><h2>Estadísticas</h2></div>
 <hr />
+<?php $adminSession = new Zend_Session_Namespace('usuario'); if ($adminSession->rol === 'editor'): ?>
+<div class="estadistica"><h2><a href="/editor/observatorio">Observatorio de Huella Ecol&oacute;gica</a></h2></div>
+<?php endif; ?>
 
 <div class="estadistica">
 	<h2><a href="/../editor/estadisticas-usuarios">Estadísticas de usuarios</a></h2>

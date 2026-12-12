@@ -135,6 +135,25 @@ class EditorController extends Controller_Abstract
 	*
 	*/
 	
+    public function observatorioAction()
+    {
+        $sesion = new Zend_Session_Namespace('usuario');
+        if (!Zend_Auth::getInstance()->hasIdentity() || $sesion->rol !== 'editor') {
+            $this->_helper->redirector->gotoSimpleAndExit('permiso', 'error');
+            return;
+        }
+        $this->getResponse()->setHeader('Cache-Control', 'private, no-store', true)
+            ->setHeader('Content-Type', 'text/html; charset=UTF-8', true);
+        $this->view->contenidoUtf8 = true;
+        $this->view->headLink()->appendStylesheet('/css/observatorio.css');
+        try {
+            $modelo = new Model_Observatorio();
+            $this->view->informe = $modelo->consultar($this->getRequest()->getQuery());
+        } catch (InvalidArgumentException $e) {
+            $this->getResponse()->setHttpResponseCode(400);
+        }
+    }
+
 	public function estadisticasAction()
 	{
 		$this->view->indicadoresGrupos = Model_Indicador::getInstance()->contarIndicadoresByGrupo();

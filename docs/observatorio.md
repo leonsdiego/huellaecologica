@@ -19,3 +19,17 @@ La lista de preguntas corresponde a la versión comparable. Los enlaces se leen 
 ## Verificación
 
 Ejecutar `php tests/SeleccionCuestionariosTest.php` con PDO SQLite. La prueba usa datos sintéticos en memoria y no necesita credenciales.
+
+## Observatorio privado (#18)
+
+En DEV, entrar con rol de editor a `/editor/observatorio`. Las rutas de estadísticas anteriores conservan sus permisos. La consulta nueva es de solo lectura y devuelve HTML privado sin caché. Los filtros viajan en la URL, por lo que las comparaciones pueden guardarse como marcadores. Las fechas incluyen ambos límites en UTC.
+
+`Model_Observatorio::consultar` devuelve catálogos, selección y una serie agregada. Para probarla, ejecutar `php tests/ObservatorioTest.php` con PDO SQLite. El modelo usa la base ambiental del #17 antes del filtro, agrupa por cuenta o por intento según participación y trata valores fuera del catálogo como información faltante. La edad de DEV es aproximada por la seudonimización de fechas.
+
+Cada grupo publicado exige 10 cuentas distintas. Se combinan años contiguos y se agrupan categorías pequeñas con una categoría adicional cuando su valor se pudiera calcular por resta. Si no queda una distribución segura se ocultan total, gráfico, tabla y descarga. El CSV usa las mismas celdas que la tabla. El umbral es por consulta y no evita inferencias entre consultas sucesivas, por lo que el acceso sigue limitado a editores.
+
+### Comprobaciones de entrega
+
+- Primera y última participación con 11.473 cuentas cada una, todas las participaciones con 15.746 cuestionarios. Entre 1,2 y 1,5 s en pruebas locales con la copia de desarrollo, MariaDB y Zend Mysqli.
+- Pruebas sintéticas de roles, cumpleaños, intervalos inclusivos, selección vacía, cruces, faltantes y umbral con repetición de respuestas.
+- Chromium a 320, 375 y 1280 px con estilos de Tailwind compilados localmente. Apertura con teclado, ampliación, Escape, recuperación del foco, envío de formulario y CSV.

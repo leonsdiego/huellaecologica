@@ -571,33 +571,75 @@ class EditorController extends Controller_Abstract
 		
 	}
 	
+	public function portadaAction()
+	{
+		$this->view->contenidoUtf8 = true;
+		$this->view->campos = Model_Portada::campos();
+		$this->view->portada = Model_Portada::textos();
+		$this->view->bloques = array();
+		foreach (array_keys(Model_Portada::bloques()) as $ficha) {
+			$this->view->bloques[$ficha] = Model_Informacion::getInstance()->getInformacion($ficha);
+		}
+
+		$session = new Zend_Session_Namespace('portada');
+		if (empty($session->token)) {
+			$session->token = bin2hex(random_bytes(32));
+		}
+		$this->view->token = $session->token;
+		$request = $this->getRequest();
+		if (!$request->isPost()) {
+			return;
+		}
+		$token = $request->getPost('token');
+		if (!is_string($token) || !hash_equals($session->token, $token)) {
+			$this->view->errorPortada = 'Vuelve a cargar la portada antes de guardar.';
+			return;
+		}
+		$textos = array();
+		foreach ($this->view->campos as $clave => $campo) {
+			$valor = $request->getPost($clave);
+			$textos[$clave] = is_string($valor) ? trim($valor) : '';
+			if ($textos[$clave] === '' && !in_array($clave, Model_Portada::OPCIONALES)) {
+				$this->view->errorPortada = 'Completa los campos obligatorios.';
+			}
+		}
+		$this->view->portada = $textos;
+		if (empty($this->view->errorPortada)) {
+			Model_Portada::guardar($textos);
+			$this->view->portadaGuardada = true;
+		}
+	}
+
 	public function informacionAction()
 	{
-		$this->view->informacion = Model_Informacion::listarInformacion();
+		$this->view->contenidoUtf8 = true;
+		$this->view->informacion = Model_Informacion::getInstance()->listarInformacion();
 	}
 	
 	public function nuevaInformacionAction()
 	{
+		$this->view->contenidoUtf8 = true;
 		$flashMessenger = $this->_helper->FlashMessenger;
 		$flashMessenger->addMessage('');
 
 		
 		if($this->getRequest()->getPost('botonInsertarInfo'))
 		{
-				if(Model_Informacion::fichaExiste($this->getRequest()->getParam('ficha_informacion')) == false)
+				$ficha = trim($this->getRequest()->getParam('ficha_informacion'));
+				if (strcasecmp($ficha, Model_Portada::FICHA) !== 0 && !Model_Informacion::getInstance()->fichaExiste($ficha))
 				{
 					Model_Informacion::getInstance()->insertInformacion(array(
-						'ficha_informacion'=>$this->getRequest()->getParam('ficha_informacion'),
+						'ficha_informacion'=>$ficha,
 						'titulo_informacion'=>$this->getRequest()->getParam('titulo_informacion'),
 						'ubicacion_informacion'=>$this->getRequest()->getParam('ubicacion_informacion'),
 						'contenido_informacion'=>$this->getRequest()->getParam('contenido_informacion')
 					));
-					$flashMessenger->addMessage('�Bien! la informaci�n se actualiz� correctamente');
+					$flashMessenger->addMessage('Se guardó la información.');
 					$this->view->mensajes = $this->_helper->flashMessenger->getCurrentMessages();
 				}
 				else
 				{
-				$flashMessenger->addMessage('La ficha que est�s intentando ingresar ya existe, por favor prueba con otra. La informaci�n NO se agreg� a la base de datos.');
+				$flashMessenger->addMessage('Esta ficha ya existe o está reservada. Usa otra ficha.');
 				$this->view->mensajesError = $this->_helper->flashMessenger->getCurrentMessages();
 				$this->view->contenidoSalvado = $this->getRequest()->getParam('contenido_informacion');
 				}
@@ -606,21 +648,30 @@ class EditorController extends Controller_Abstract
 	
 	public function infoAction()
 	{
+		$this->view->contenidoUtf8 = true;
 		$flashMessenger = $this->_helper->FlashMessenger;
 		$flashMessenger->addMessage('');
 		
 		$id = $this->getRequest()->getParam('id');
 		//echo '<pre>' . $rol['rol_usuario'] . '</pre>';
-		if($this->getRequest()->getPost('botonActualizarInfo'))
+		$actual = Model_Informacion::getInstance()->getInformacionById($id);
+		if ($actual && $actual['ficha_informacion'] === Model_Portada::FICHA) {
+			$this->_helper->redirector->gotoSimpleAndExit('portada', 'editor');
+		}
+		if ($this->getRequest()->getPost('botonActualizarInfo') && $actual)
 		{
+				$ficha = trim($this->getRequest()->getParam('ficha_informacion'));
+				if (isset(Model_Portada::bloques()[$actual['ficha_informacion']]) || strcasecmp($ficha, Model_Portada::FICHA) === 0) {
+					$ficha = $actual['ficha_informacion'];
+				}
 				Model_Informacion::getInstance()->updateInformacion(array(
-					'id_informacion'=>$this->getRequest()->getParam('id_informacion'),
-					'ficha_informacion'=>$this->getRequest()->getParam('ficha_informacion'),
+					'id_informacion'=>$actual['id_informacion'],
+					'ficha_informacion'=>$ficha,
 					'ubicacion_informacion'=>$this->getRequest()->getParam('ubicacion_informacion'),
 					'titulo_informacion'=>$this->getRequest()->getParam('titulo_informacion'),
 					'contenido_informacion'=>$this->getRequest()->getParam('contenido_informacion')
 				));
-				$flashMessenger->addMessage('�Bien! la informaci�n se actualiz� correctamente');
+				$flashMessenger->addMessage('Se guardó la información.');
 				$this->view->mensajes = $this->_helper->flashMessenger->getCurrentMessages();
 		}
 		$this->view->informacion = Model_Informacion::getInstance()->getInformacionById($id);

@@ -33,6 +33,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 <link href="/css/styles.css" rel="stylesheet" type="text/css" />
+<link href="/css/buttons.css" rel="stylesheet" />
+<?php if (!empty($this->homePage)): ?>
+<link href="/css/home.css" rel="stylesheet" />
+<?php endif; ?>
 <link href="/css/footer.css" rel="stylesheet" type="text/css" />
 <link href="/css/header.css" rel="stylesheet" type="text/css" />
 <link href="/css/le-frog/jquery-ui-1.8.20.custom.css" rel="stylesheet" type="text/css" />
@@ -128,7 +132,7 @@
 		</div>
 	</div>
 </header>
-<div id="envoltorio">
+<div id="envoltorio"<?php if (!empty($this->homePage)) echo ' class="he-home-wrap"'; ?>>
 <div id="contenido">
 
     <?php echo $this->layout()->content; ?>

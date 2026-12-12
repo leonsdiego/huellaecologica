@@ -1,0 +1,38 @@
+<div class="max-w-3xl mx-auto">
+	<h1 class="text-2xl font-bold text-green-900">Portada</h1>
+	<p class="text-sm my-3">Los cambios se publican al guardar. <a class="underline" href="/" target="_blank" rel="noopener">Ver portada</a></p>
+	<?php if (!empty($this->portadaGuardada)): ?>
+		<p role="status" class="p-3 bg-green-100">Se guardaron los textos de la portada.</p>
+	<?php elseif (!empty($this->errorPortada)): ?>
+		<p role="alert" class="p-3 bg-red-100"><?= $this->escape($this->errorPortada) ?></p>
+	<?php endif; ?>
+	<form method="post" action="/editor/portada" accept-charset="UTF-8" class="grid gap-4 my-5">
+		<input type="hidden" name="token" value="<?= $this->escape($this->token) ?>" />
+		<?php foreach ($this->campos as $clave => $campo): ?>
+			<?php $opcional = in_array($clave, Model_Portada::OPCIONALES); ?>
+			<label class="grid gap-1">
+				<span class="text-sm font-semibold"><?= $this->escape($campo[0]) ?><?= $opcional ? ' (opcional)' : '' ?></span>
+				<?php if ($clave === 'descripcion'): ?>
+					<textarea name="descripcion" rows="3" required class="border rounded p-2"><?= $this->escape($this->portada[$clave]) ?></textarea>
+				<?php else: ?>
+					<input type="text" name="<?= $clave ?>" value="<?= $this->escape($this->portada[$clave]) ?>" class="border rounded p-2" <?= $opcional ? '' : 'required' ?> />
+				<?php endif; ?>
+			</label>
+		<?php endforeach; ?>
+		<button class="botonFormulario" type="submit">Guardar textos</button>
+	</form>
+	<h2 class="text-lg font-semibold">Títulos y contenido de las secciones</h2>
+	<ul class="list-none p-0">
+		<?php foreach (Model_Portada::bloques() as $ficha => $nombre): ?>
+			<?php $fila = $this->bloques[$ficha]; ?>
+			<li class="my-3">
+				<?= $nombre ?> ·
+				<?php if ($fila): ?>
+					<a class="underline" href="/editor/info/id/<?= (int) $fila['id_informacion'] ?>">Editar <?= $this->escape($fila['titulo_informacion']) ?></a>
+				<?php else: ?>
+					<a class="underline" href="/editor/nueva-informacion">Crear la ficha <?= $ficha ?> en Portada</a>
+				<?php endif; ?>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+</div>

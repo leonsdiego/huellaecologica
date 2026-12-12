@@ -8,7 +8,7 @@
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="author" content="Diego León Socorro">
 <meta http-equiv="content-language" content="es">
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=<?= !empty($this->contenidoUtf8) ? 'utf-8' : 'iso-8859-1' ?>" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="copyright" content="&copy; 2012 Universidad Metropolitana">
 <meta name="description" content="Software para calcular la Huella Ecológica en Venezuela">
@@ -70,6 +70,7 @@
           <li style="margin-bottom:6px;"><a href="/../editor/factor" class="block hover:text-black" style="font-size:12px; color:#555; padding-left:8px;">- Factores de conversi&oacute;n</a></li>
           <li style="margin-bottom:6px;"><a href="/../editor/consejo" class="block hover:text-black" style="font-size:12px; color:#555; padding-left:8px;">- Consejos ecol&oacute;gicos</a></li>
           <li style="margin-bottom:6px;"><a href="/../editor/sitio" class="block font-bold hover:text-black" style="font-size:12px; color:#006600;">Sitio</a></li>
+          <li style="margin-bottom:6px;"><a href="/editor/portada" class="block hover:text-black" style="font-size:12px; color:#555; padding-left:8px;">- Portada</a></li>
           <li style="margin-bottom:6px;"><a href="/../editor/informacion" class="block hover:text-black" style="font-size:12px; color:#555; padding-left:8px;">- Informaci&oacute;n</a></li>
         </ul>
       </nav>

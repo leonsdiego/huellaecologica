@@ -126,3 +126,11 @@
 	.he-home .he-btn { width: 100%; }
 	.he-home h1 { font-size: clamp(28px, 9vw, 36px); }
 }
+.he-home .he-btn {
+	min-height: 44px;
+	height: auto;
+	max-width: 100%;
+	white-space: normal;
+	line-height: 1.4;
+	text-align: center;
+}

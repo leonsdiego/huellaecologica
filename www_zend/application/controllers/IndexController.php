@@ -6,6 +6,7 @@ class IndexController extends Controller_Abstract
     public function indexAction()
     {
 		//Acciones
+		$this->view->portada = Model_Portada::textos();
 		$this->view->sidebar1 = Model_Informacion::getInstance()->getInformacion('sidebar1');
 		$this->view->sidebar2 = Model_Informacion::getInstance()->getInformacion('sidebar2');
 		$this->view->contenido1 = Model_Informacion::getInstance()->getInformacion('contenido1');

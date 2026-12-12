@@ -24,14 +24,14 @@
 
 <?php $informacion = $this->informacion ?>
 
-<div class="titulo"><h2>Modificar | <?= $informacion['titulo_informacion'] ?></h2></div>
+<div class="titulo"><h2>Modificar | <?= $this->escape($informacion['titulo_informacion']) ?></h2></div>
 <hr />	
 <form action="/../editor/info/id/<?= $informacion['id_informacion'] ?>" method="post" name="formularioEditarInfo" id="formularioEditarInfo">
 	<table align="center" style="width:780px;">
 		<tr valign="baseline">
 			<td nowrap="nowrap" align="right"><h3>Titulo</h3></td>
 			<td>
-				<input class="campotexto" type="text" name="titulo_informacion" value="<?= $informacion['titulo_informacion'] ?>" size="500" />
+				<input class="campotexto" type="text" name="titulo_informacion" value="<?= $this->escape($informacion['titulo_informacion']) ?>" size="500" />
 			</td>
 		</tr>
 		<tr valign="baseline">
@@ -48,12 +48,12 @@
 		<tr valign="baseline">
 			<td nowrap="nowrap" align="right"><h3>Ficha</h3></td>
 			<td>
-				<input class="campotexto" type="text" name="ficha_informacion" value="<?= $informacion['ficha_informacion'] ?>" size="500" />
+				<input class="campotexto" type="text" name="ficha_informacion" value="<?= $this->escape($informacion['ficha_informacion']) ?>" size="500" <?= isset(Model_Portada::bloques()[$informacion['ficha_informacion']]) ? 'readonly' : '' ?> />
 			</td>
 			<td><input class="botonFormulario" name="botonActualizarInfo" type="submit" value="Actualizar" /></td>
 		</tr>
 	</table>
-	<textarea class="areatexto" id="contenido_informacion" name="contenido_informacion" cols="500" rows="10"/><?= $informacion['contenido_informacion'] ?></textarea>
+	<textarea class="areatexto" id="contenido_informacion" name="contenido_informacion" cols="500" rows="10"><?= $this->escape($informacion['contenido_informacion']) ?></textarea>
 				<?= $this->setupEditor('contenido_informacion'); ?>
 
 	<input type="hidden" name="id_informacion" value="<?= $informacion['id_informacion'] ?>" />

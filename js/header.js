@@ -5,13 +5,15 @@
 	'use strict';
 
 	function init() {
+		var header = document.querySelector('.he-header');
 		var toggle = document.querySelector('.he-menu-btn');
 		var layer = document.getElementById('he-menu');
-		if (!toggle || !layer) { return; }
+		if (!header || !toggle || !layer) { return; }
 
 		var panel = layer.querySelector('.he-drawer');
 		var overlay = layer.querySelector('.he-drawer-overlay');
 		var closeBtn = layer.querySelector('.he-drawer-close');
+		if (!panel || !overlay || !closeBtn) { return; }
 		var desktop = window.matchMedia('(min-width: 1240px)');
 		var focusable = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -67,6 +69,9 @@
 		} else if (desktop.addListener) {
 			desktop.addListener(onChange);
 		}
+
+		// Solo ahora, con todo conectado, se pasa del respaldo al menú compacto.
+		header.classList.add('he-js');
 	}
 
 	if (document.readyState === 'loading') {

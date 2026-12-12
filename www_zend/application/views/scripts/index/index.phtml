@@ -1,47 +1,40 @@
-<?php 	$this->headTitle(' | Bienvenidos'); 
-		$this->headMeta()->appendName('keywords', 'huella ecologica venezuela, ecologia venezuela, ambiente venezuela, calcular mi huella ecologica, huella ecologica, medio ambiente venezuela, calcular impacto ambiental venezuela');
-		$sidebar1 = $this->sidebar1;
-		$sidebar2 = $this->sidebar2;
-		$contenido1 = $this->contenido1;
-		?>
+<?php
+$this->homePage = true;
+$this->headTitle(' | Calcula tu huella ecológica');
+$this->headMeta()->appendName('keywords', 'huella ecologica venezuela, ecologia venezuela, ambiente venezuela, calcular mi huella ecologica, huella ecologica, medio ambiente venezuela, calcular impacto ambiental venezuela');
+$signedIn = Zend_Auth::getInstance()->hasIdentity();
+?>
+<main class="he-home" lang="es">
+	<section class="he-hero" aria-labelledby="home-title">
+		<div>
+			<p class="he-eyebrow">Huella ecológica individual · Venezuela</p>
+			<h1 id="home-title">¿Cuánto planeta necesitas para <em>vivir como vives?</em></h1>
+			<p class="he-lead">Cuéntanos qué comes, cómo te mueves y qué consumes en casa. Calcula tu huella en hectáreas globales y descubre cómo reducirla.</p>
+			<div class="he-actions">
+				<a class="he-btn he-btn-primary" href="<?= $signedIn ? '/cuestionario/comenzar' : '/index/registro' ?>">Calcular mi huella</a>
+				<a class="he-btn he-btn-secondary" href="<?= $signedIn ? '/usuario/perfil' : '/index/login' ?>"><?= $signedIn ? 'Mi perfil' : 'Iniciar sesión' ?></a>
+			</div>
+			<p class="he-note">Tus resultados se guardan en tu perfil.</p>
+		</div>
+		<img src="/images/canaima.webp" width="1402" height="1122" fetchpriority="high" alt="" />
+	</section>
 
-<div class="tituloSeccion">
-    <h1>Bienvenidos</h1>
-</div>
-<div class="sidebarIndex">
-	<div class="infoHE">
-		<h2><?= $sidebar1['titulo_informacion'] ?></h2>
-		<hr />
-		<p><?= $sidebar1['contenido_informacion'] ?></p>
-		<a href="/../index/informacion"><p class="verde2 derecha">más información</p></a>
+	<div class="he-topics">
+<?php foreach (array($this->sidebar1, $this->sidebar2) as $topic): ?>
+<?php if (!empty($topic['titulo_informacion'])): ?>
+		<section>
+			<h2><?= $this->escape(html_entity_decode(strip_tags($topic['titulo_informacion']), ENT_QUOTES, 'UTF-8')) ?></h2>
+			<div class="he-copy"><?= $topic['contenido_informacion'] ?></div>
+			<a href="/index/informacion">Más información <span aria-hidden="true">→</span></a>
+		</section>
+<?php endif; ?>
+<?php endforeach; ?>
 	</div>
-	<div class="infoHE">
-		<h2><?= $sidebar2['titulo_informacion'] ?></h2>
-		<hr />
-		<p><?= $sidebar2['contenido_informacion'] ?></p>
-		<a href="/../index/informacion"><p class="verde2 derecha">más información</p></a>
-	</div>
-</div>
- <div class="registro">
-    <h2><a href="/index/registro/" style="color: #060;">Regístrate antes de calcular tu Huella Ecológica</a></h2>
-	<br />
-    <hr />
-    <a href="/index/login/"><h2>Iniciar sesión</h2><p>(usuarios registrados)</p></a>
-</div>
-<br />
-<div class="iniciarCuestionario izquierda">
-	<h2><a href="/../index/registro">Calcular mi Huella Ecol&oacute;gica</a></h2>
-	<hr />
-	<form action="/../index/registro" method="post" name="formularioCuestionario" id="formularioCuestionario">
-		<table align="center">
-		  <tr valign="baseline">
-			<td><input class="botonFormulario" name="botonEnviarACuestionario" type="submit" value="Iniciar cuestionario" /></td>
-		  </tr>
-		</table>
-	</form>
-</div>
-<div class="iniciarCuestionario izquierda">
-	<h2><a href="/../index/informacion"><?= $contenido1['titulo_informacion'] ?></a></h2>
-	<hr />
-	<?= $contenido1['contenido_informacion'] ?>
-</div>
+
+<?php if (!empty($this->contenido1['titulo_informacion'])): ?>
+	<section class="he-project">
+		<h2><a href="/index/informacion"><?= $this->contenido1['titulo_informacion'] ?></a></h2>
+		<div class="he-copy"><?= $this->contenido1['contenido_informacion'] ?></div>
+	</section>
+<?php endif; ?>
+</main>

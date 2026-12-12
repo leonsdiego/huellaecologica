@@ -565,51 +565,6 @@ p {
 	background-image: -ms-linear-gradient(bottom, rgb(5,77,34) 90%, rgb(12,115,5) 10%);
 	background-image: -webkit-gradient(  linear,  left bottom,  left top,  color-stop(0.9, rgb(5,77,34)),  color-stop(0.1, rgb(12,115,5)) );
 } */
-.botonFormulario {
-	/*http://gradients.glrzad.com/*/
-	background-image: linear-gradient(bottom, rgb(2,82,34) 06%, rgb(16,115,9) 40%);
-	background-image: -o-linear-gradient(bottom, rgb(2,82,34) 06%, rgb(16,115,9) 40%);
-	background-image: -moz-linear-gradient(bottom, rgb(2,82,34) 06%, rgb(16,115,9) 40%);
-	background-image: -webkit-linear-gradient(bottom, rgb(2,82,34) 06%, rgb(16,115,9) 40%);
-	background-image: -ms-linear-gradient(bottom, rgb(2,82,34) 06%, rgb(16,115,9) 40%);
-	background-image: -webkit-gradient(  linear,  left bottom,  left top,  color-stop(0.06, rgb(2,82,34)),  color-stop(0.4, rgb(16,115,9)) );
-	height: 40px;
-	width: 12em;
-	-moz-border-radius: 1em 4em 1em 4em;
-	-webkit-border.radius: 1em 4em 1em 4em;
-	-ms-border.radius: 1em 4em 1em 4em;
-	border-radius: 1em 4em 1em 4em;
-	/*-webkit-border.radius: 10px;
-	-moz-border-radius: 10px;
-	border-radius: 10px;*/
-	border:none;
-	height: 40px;
-	font-family:Verdana, Geneva, sans-serif;
-	font-size:14px;
-	font-weight:bold;
-	color:#FFF;
-	outline:none;
-	cursor:pointer;
-	margin: 0 auto;
-}
-.botonFormulario:hover {
-	/*http://gradients.glrzad.com/*/
-	background-image: linear-gradient(bottom, rgb(5,77,34) 06%, rgb(7,105,0) 40%);
-	background-image: -o-linear-gradient(bottom, rgb(5,77,34) 06%, rgb(7,105,0) 40%);
-	background-image: -moz-linear-gradient(bottom, rgb(5,77,34) 06%, rgb(7,105,0) 40%);
-	background-image: -webkit-linear-gradient(bottom, rgb(5,77,34) 06%, rgb(7,105,0) 40%);
-	background-image: -ms-linear-gradient(bottom, rgb(5,77,34) 06%, rgb(7,105,0) 40%);
-	background-image: -webkit-gradient(  linear,  left bottom,  left top,  color-stop(0.06, rgb(5,77,34)),  color-stop(0.4, rgb(7,105,0)) );
-}
-.botonFormulario:active {
-	/*http://gradients.glrzad.com/*/
-	background-image: linear-gradient(bottom, rgb(5,77,34) 90%, rgb(12,115,5) 10%);
-	background-image: -o-linear-gradient(bottom, rgb(5,77,34) 90%, rgb(12,115,5) 10%);
-	background-image: -moz-linear-gradient(bottom, rgb(5,77,34) 90%, rgb(12,115,5) 10%);
-	background-image: -webkit-linear-gradient(bottom, rgb(5,77,34) 90%, rgb(12,115,5) 10%);
-	background-image: -ms-linear-gradient(bottom, rgb(5,77,34) 90%, rgb(12,115,5) 10%);
-	background-image: -webkit-gradient(  linear,  left bottom,  left top,  color-stop(0.9, rgb(5,77,34)),  color-stop(0.1, rgb(12,115,5)));
-}
 /* ==========================================================================
    Responsive retrofit — additive media queries.
    Desktop-first: base rules above remain unchanged for viewports > 992px.

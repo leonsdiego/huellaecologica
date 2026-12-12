@@ -138,31 +138,44 @@
 </div>
 <footer class="he-footer">
 	<div class="he-footer-inner">
-		<div class="he-footer-main">
+		<div class="he-footer-grid">
 			<div class="he-footer-brand">
 				<a href="/" aria-label="Huella Ecológica Venezuela, ir al inicio">
-					<img src="/images/logo-huella-horizontal-blanco.png" srcset="/images/logo-huella-horizontal-blanco@2x.png 2x" width="301" height="96" alt="Huella Ecológica Venezuela" />
+					<img src="/images/huella-horizontal-white.png" alt="huellaecologica.com.ve" />
 				</a>
-				<a class="he-footer-cta" href="<?php echo $heCtaHref; ?>">Calcular mi huella <span aria-hidden="true">→</span></a>
+				<p>Calcula tu huella ecológica individual y descubre cómo reducirla desde Venezuela.</p>
 			</div>
-			<nav class="he-footer-nav" aria-label="Explorar el sitio">
-				<h2>Explorar el sitio</h2>
+			<nav aria-labelledby="he-footer-explora">
+				<h2 id="he-footer-explora">Explora</h2>
 				<ul>
-<?php foreach ($heSections as $heItem): ?>
+<?php foreach ($heSections as $section => $heItem): ?>
+<?php if ($section != 'inicio'): ?>
 					<li><a href="<?php echo $heItem[1]; ?>"<?php if ($heItem[2]) echo ' aria-current="page"'; ?>><?php echo $heItem[0]; ?></a></li>
+<?php endif; ?>
 <?php endforeach; ?>
 				</ul>
 			</nav>
+			<nav aria-labelledby="he-footer-cuenta">
+				<h2 id="he-footer-cuenta">Tu cuenta</h2>
+				<ul>
+<?php if ($heSignedIn): ?>
+					<li><a href="/usuario/perfil">Mi perfil</a></li>
+					<li><a href="/index/cerrar-sesion">Cerrar sesión</a></li>
+<?php else: ?>
+					<li><a href="/index/login">Iniciar sesión</a></li>
+					<li><a href="/index/registro">Registrarse</a></li>
+<?php endif; ?>
+				</ul>
+			</nav>
 		</div>
-		<div class="he-footer-credits">
-			<p>Trabajo de grado de <strong>Diego León</strong> para la <strong>Universidad Metropolitana</strong>.</p>
+		<div class="he-footer-base">
+			<span>Trabajo de grado de Diego León para la Universidad Metropolitana. Todos los derechos reservados.</span>
 <?php if ($heSignedIn): ?>
 <?php $footerUsuario = new Zend_Session_Namespace('usuario'); ?>
 <?php if (in_array($footerUsuario->rol, array('editor', 'visitante'), true)): ?>
 			<a href="/editor">Zona de editores</a>
 <?php endif; ?>
 <?php endif; ?>
-			<p>Todos los derechos reservados</p>
 		</div>
 	</div>
 </footer>

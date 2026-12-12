@@ -60,8 +60,23 @@ class Model_Mapper_Indicador
 	public function getCabeza()
 	{
 		$db = Zend_Db_Table::getDefaultAdapter();
-		return $db->fetchRow($db->select()	->from('tbl_indicador')
+		// La primera pregunta se marca con tbl_indicador_id_indicador_anterior = id_indicador.
+		$cabeza = $db->fetchRow($db->select()	->from('tbl_indicador')
 											->where('tbl_indicador_id_indicador_anterior = id_indicador'));
+		if ($cabeza) {
+			return $cabeza;
+		}
+		// Si esa marca se perdio (columna en NULL), usar la pregunta activa con menor orden.
+		$cabeza = $db->fetchRow($db->select()	->from('tbl_indicador')
+											->where('estatus_indicador = 1')
+											->order('orden_indicador ASC')
+											->limit(1));
+		if ($cabeza) {
+			return $cabeza;
+		}
+		return $db->fetchRow($db->select()	->from('tbl_indicador')
+											->order('orden_indicador ASC')
+											->limit(1));
 	}
 	
 	public function getSiguiente($id)

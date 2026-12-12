@@ -59,7 +59,7 @@
 				<td><input class="botonFormulario" name="botonInicioSesion" type="submit" value="Iniciar sesión"/></td>
 			</tr>
 		</table>
-		<input type="hidden" name="redirect" value="<?= $this->redirect ?>" />
+		<input type="hidden" name="redirect" value="<?= $this->escape($this->redirect) ?>" />
 	</form>
 	<a href="/index/registro" style="color:#060;">Registrarme</a>
 	<br />

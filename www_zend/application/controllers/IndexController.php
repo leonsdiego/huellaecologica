@@ -3,6 +3,13 @@
 class IndexController extends Controller_Abstract
 {
 
+	private function esDestinoLocal($redirect)
+	{
+		return is_string($redirect) && substr($redirect, 0, 1) === '/'
+			&& substr($redirect, 0, 2) !== '//' && strpos($redirect, '\\') === false
+			&& !preg_match('/[\x00-\x1F\x7F]/', $redirect);
+	}
+
     public function indexAction()
     {
 		//Acciones
@@ -20,7 +27,7 @@ class IndexController extends Controller_Abstract
 		$this->view->sidebar6 = Model_Informacion::getInstance()->getInformacion('sidebar6');
 		//Definiendo el url al que se va a direccionar el usuario una vez que se haya registrado correctamente
 		$redirect = $this->getRequest()->getParam('redirect');
-		if(!isset($redirect))
+		if (!$this->esDestinoLocal($redirect))
 		{
 			$redirect = '/index/login';
 		}
@@ -75,7 +82,7 @@ class IndexController extends Controller_Abstract
 		$this->view->sidebar4 = Model_Informacion::getInstance()->getInformacion('sidebar4');
 		//Definiendo el url al que se va a direccionar el usuario una vez que haya hecho inicio de sei�n exitosamente
 		$redirect = $this->getRequest()->getParam('redirect');
-		if(!isset($redirect))
+		if (!$this->esDestinoLocal($redirect))
 		{
 			$redirect = '/usuario/perfil';
 		}

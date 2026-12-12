@@ -93,12 +93,44 @@ class Model_Indicador
 	
 	/* FORMULAS */
 	
+	/*
+	*	Habitantes de la vivienda, usado como divisor en las formulas 2 y 3.
+	*	Siempre devuelve al menos 1 para no dividir entre cero (PHP 8 lanza DivisionByZeroError).
+	*/
 	public function getCantidadHabitantes($idCuestionario)
 	{
-		$mayores = doubleval(Model_CuestionarioAlternativa::getInstance()->getResuladoAlternativaCuestionarioByFichaIndicador('mayoresvivienda',$idCuestionario));
-		$menores = doubleval(Model_CuestionarioAlternativa::getInstance()->getResuladoAlternativaCuestionarioByFichaIndicador('menoresvivienda',$idCuestionario));
+		$mayores = $this->getResultadoHabitantes('mayoresvivienda',$idCuestionario);
+		$menores = $this->getResultadoHabitantes('menoresvivienda',$idCuestionario);
 		$habitantes = doubleval($mayores)+doubleval($menores);
+		if ($habitantes <= 0) {
+			//Sin respuestas utilizables: cuenta solo a la persona que responde.
+			return 1.0;
+		}
 		return doubleval($habitantes);
+	}
+
+	/*
+	*	Resultado guardado para una pregunta de habitantes. Si se guardo 0
+	*	(el inicio del cuestionario guardaba 0 para la primera pregunta),
+	*	lo recalcula con la alternativa elegida: peso * factor.
+	*/
+	private function getResultadoHabitantes($ficha,$idCuestionario)
+	{
+		$resultado = doubleval(Model_CuestionarioAlternativa::getInstance()->getResuladoAlternativaCuestionarioByFichaIndicador($ficha,$idCuestionario));
+		if ($resultado > 0) {
+			return $resultado;
+		}
+		$indicador = $this->getIndicadorByFicha($ficha);
+		if (!$indicador) {
+			return 0.0;
+		}
+		$respuesta = Model_CuestionarioAlternativa::getInstance()->getAlternativa($idCuestionario,$indicador['id_indicador']);
+		if (!$respuesta) {
+			return 0.0;
+		}
+		$factor = Model_FactorConversion::getInstance()->getFactorConversion($indicador['tbl_factorConversion_id_factorConversion']);
+		$valorFactor = ($factor && isset($factor['valor_factorConversion'])) ? doubleval($factor['valor_factorConversion']) : 1.0;
+		return doubleval($respuesta['peso_alternativa']) * $valorFactor;
 	}
 	
 	public function getCantidadHabitaciones($idCuestionario)

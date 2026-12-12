@@ -125,6 +125,7 @@ class Model_CuestionarioAlternativa
 			/*INDICADORES DIVIDIDOS ENTRE EL NÚMERO DE HABITANTES DE LA VIVIENDA */
 			$habitantes = doubleval(Model_Indicador::getInstance()->getCantidadHabitantes($idCuestionario));
 			//Redondea el resultado en base a 4 decimales
+			//getCantidadHabitantes() siempre devuelve al menos 1
 			$resultado = round((doubleval($peso)*doubleval($factor))/doubleval($habitantes),4);
 			return doubleval($resultado);
         break;

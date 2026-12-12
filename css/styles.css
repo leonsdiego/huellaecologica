@@ -71,7 +71,7 @@ p {
 #cabecera {
 	clear: both;
 	height: auto;
-	min-height: 180px;
+	padding-bottom: 16px;
 	margin-right: auto;
 	margin-left: auto;
 	border-bottom:#666 solid 1px;
